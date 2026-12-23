@@ -1,0 +1,3 @@
+[mcp_servers.raut]
+command = "python3"
+args = ["/absolute/path/to/connect/bridge.py"]
