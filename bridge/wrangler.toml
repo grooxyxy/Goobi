@@ -1,0 +1,13 @@
+name = "goobimcp"
+main = "worker.js"
+compatibility_date = "2026-01-15"
+workers_dev = true
+keep_vars = true
+
+[[durable_objects.bindings]]
+name = "GOOBI_ROOM"
+class_name = "GoobiRoom"
+
+[[migrations]]
+tag = "goobi-v1"
+new_sqlite_classes = ["GoobiRoom"]

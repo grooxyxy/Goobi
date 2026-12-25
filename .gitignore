@@ -1,0 +1,38 @@
+# Konfigurasi lokal dan kunci penandatanganan
+.env
+.env.*
+.dev.vars*
+local.properties
+key.properties
+keystore.properties
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# Android Studio, NDK, dan Gradle
+.idea/
+*.iml
+.gradle/
+.cxx/
+/platform/android/build/
+/platform/android/app/build/
+/platform/android/app/distribution/
+/platform/android/libs/
+/platform/android/obj/
+/platform/android/app/src/main/jniLibs/
+/platform/android/app/src/main/assets/res/
+*.apk
+*.aab
+*.idsig
+
+# Worker dan Forge
+node_modules/
+.wrangler/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/bridge/forge/engines/
+*.log
