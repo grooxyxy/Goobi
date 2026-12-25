@@ -10,7 +10,7 @@ from atlas import atlas, project_uv
 sys.path.insert(0, str(HERE.parent))
 import goobi_asset as ga
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 
 
 def directory(project):
@@ -159,6 +159,10 @@ def prepare(src, model):
         f"faces {len(faces)}",
         "smooth 1",
     ]
+    textured = any("texture" in m for m in mats.values())
+    if textured:
+        # Without this the native reader leaves uvActive at -1 (constant UV).
+        lines.append("activeuv 0")
 
     def block(k, domain, vals):
         vals = list(vals)
@@ -170,7 +174,7 @@ def prepare(src, model):
     block("F", "face", ("3 %d %d %d" % tuple(row) for row in faces))
     block("FPART", "face", (f"{i} {slot}" for i, slot in enumerate(slots) if slot))
     block("NRM", "corner", ("%d %d %d" % tuple(row) for row in norm))
-    if any("texture" in m for m in mats.values()):
+    if textured:
         block("UV", "corner name=UVMap", ("%.8g %.8g" % tuple(row) for row in uv))
     block("PARTS", "global", list(mats))
     block("PARTMAT", "global", (f"{i} {name}" for i, name in enumerate(mats)))
@@ -192,6 +196,7 @@ def framing(box, preset):
 
 def document(name, meshes, mats, box, preset):
     x, y, z, dist, fov, ry, rx = framing(box, preset)
+    # The native legacy reader passes (rotY, rotX) to FromEulerYXZ(pitch, yaw).
     layout = """Layout {
   ViewportColumn {
     Viewport3D {
@@ -216,7 +221,7 @@ def document(name, meshes, mats, box, preset):
     }
     Split: 0.68
   }
-}""" % (x, y, z, dist, fov, ry, rx)
+}""" % (x, y, z, dist, fov, rx, ry)
 
     def obj(t, n, pos=(0, 0, 0), **kw):
         return dict(type=t, name=n, pos=pos, scale=[1] * 3, rot=[0] * 3, **kw)

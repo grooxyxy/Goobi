@@ -1,6 +1,6 @@
-# Goobi Forge 0.6.0
+# Goobi Forge 0.6.1
 
-**Untuk pemilik HP:** simpan pekerjaan di Goobi sebelum memperbarui. Pasang APK 0.6.0 di atas APK Goobi lama dengan penanda tangan yang sama, tanpa uninstall. Jangan ekstrak `.w3d`. Buka proyek Senja dari Goobi. Putar HP mendatar agar peron dan kereta sama-sama terlihat. Ini tidak butuh MCP. Untuk sesi langsung, pilih **MCP → Hubungkan → Izinkan edit sesi ini** hanya saat diperlukan. Setelah selesai, **Save**, lalu **Putuskan**. Pemasangan lama tidak perlu diulang. Jangan bagikan kode login di obrolan.
+**Untuk pemilik HP:** simpan pekerjaan di Goobi sebelum memperbarui. Pasang APK 0.6.1 di atas APK Goobi lama dengan penanda tangan yang sama, tanpa uninstall. Jangan ekstrak `.w3d`. Buka proyek Senja dari Goobi. Putar HP mendatar agar peron dan kereta sama-sama terlihat. Ini tidak butuh MCP. Untuk sesi langsung, pilih **MCP → Hubungkan → Izinkan edit sesi ini** hanya saat diperlukan. Setelah selesai, **Save**, lalu **Putuskan**. Pemasangan lama tidak perlu diulang. Jangan bagikan kode login di obrolan.
 
 ## Sisi AI
 

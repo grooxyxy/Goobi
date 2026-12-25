@@ -1,4 +1,4 @@
-Goobi 0.3.0 — third party notices
+Goobi 0.6.1 — third party notices
 
 --- Whisk3D Editor · modified for Goobi (Android UI, startup, permission flow, session bridge, skin) ---
 

@@ -1,4 +1,4 @@
-# Goobi 0.6.0 · Forge (beta)
+# Goobi 0.6.1 · Forge
 
 Goobi adalah editor 3D Android berbasis Whisk3D. Kamu bisa membuat dan menyimpan proyek `.w3d` secara offline. Integrasi AI melalui Model Context Protocol (MCP) bersifat opsional. Editor meminta izin di HP sebelum menerima perubahan dari klien.
 
@@ -9,7 +9,7 @@ Goobi adalah editor 3D Android berbasis Whisk3D. Kamu bisa membuat dan menyimpan
 - [Goobi Forge](bridge/forge/README.md) — buat model parametrik, lihat pratinjau, dan simpan revisi. Bob dan Sculta berjalan di komputer yang menjalankan Forge, bukan di HP. Unduh kedua engine melalui skrip pemasang terpisah.
 - [Format aset](bridge/ASSET.md) — batas geometri, material, tekstur, dan lampu untuk transfer ke editor.
 
-**Batasan beta:** pembaruan sebagian mesh pada koleksi Forge dengan lampu masih bisa ditolak dengan `FORGE_CONFLICT: edited`. Periksa scene dan jurnal sebelum mencoba lagi. Simpan proyek dari aplikasi Android.
+**Perubahan 0.6.1:** Forge kini mencatat kondisi mesh setelah editor menautkan resource. Pembaruan rel dan gerbong pada koleksi dengan empat lampu serta pemulihan revisi diuji di emulator Android. Edit manual pada target tetap memicu `FORGE_CONFLICT`; periksa scene dan jurnal, jangan langsung mengirim ulang. Simpan proyek dari aplikasi Android.
 
 ## Build singkat
 

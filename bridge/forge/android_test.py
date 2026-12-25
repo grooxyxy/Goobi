@@ -46,6 +46,11 @@ async def verify_forge(call, ids):
         train = mesh["Gerbong"]
         old = await call("scene")
         old_at = {o["objectId"]: o for o in old["objects"]}
+        # Resource linking happens after filling the meshes. Its internal version
+        # change must not look like a user edit, even with non-mesh children.
+        lights = [o for o in old_at.values() if o["parentId"] == obj["root"] and o["objectId"] not in mesh.values()]
+        assert len(lights) == 4 and all(o["type"] != "mesh" for o in lights)
+        rail_before = await slots(rail)
         assert any(p["textured"] for p in await slots(mesh["Arah"]))
         await asyncio.to_thread(
             build,
@@ -84,13 +89,16 @@ async def verify_forge(call, ids):
         await asyncio.to_thread(build, "Senja", [], 2, restore=1)
         back = await asyncio.to_thread(send, rpc, "Senja", 3, "update", *args)
         assert back["ids"] == mesh
+        restored = {o["objectId"]: o for o in (await call("scene"))["objects"]}
+        assert restored == old_at, "Restore changed IDs, transforms or geometry counts"
+        assert [s["color"] for s in await slots(rail)] == [s["color"] for s in rail_before]
         assert "#AA0033" not in {s["color"] for s in await slots(train)}
         print("PASS restore revision", flush=True)
         await call(
             "material", {**ids, "objectId": train, "slot": 0, "color": "#334455"}
         )
         await asyncio.to_thread(
-            build, "Senja", [dict(id="Gerbong", params={"door_width": 1.21})], 3
+            build, "Senja", [dict(id="Rel", params={"count": 42}), dict(id="Gerbong", params={"door_width": 1.21})], 3
         )
         try:
             await asyncio.to_thread(send, rpc, "Senja", 4, "update", *args)
@@ -99,4 +107,5 @@ async def verify_forge(call, ids):
         else:
             raise AssertionError("Concurrent material edit overwritten")
         assert (await slots(train))[0]["color"] == "#334455"
+        assert {o["objectId"]: o for o in (await call("scene"))["objects"]} == restored, "Partial update on conflict"
         print("PASS rejected stale edit without overwriting material", flush=True)

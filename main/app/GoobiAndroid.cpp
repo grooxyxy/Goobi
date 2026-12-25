@@ -263,7 +263,6 @@ static std::string append(const Command& c,const std::string& base){
         UndoGroupStart();
         for(size_t i=0;i<targets.size();++i){
             Mesh* m=targets[i];UndoCaptureMeshGeo(m);resetComponent(m);fillComponent(m,a.meshes[i],mats);
-            linkedForge.signatures[m->serial]=forgeStamp(m);
         }
         UndoGroupSequentialEnd();RebindMaterialMeshPart();
     }else{
@@ -272,7 +271,7 @@ static std::string append(const Command& c,const std::string& base){
         for(auto& p:a.meshes){
             auto* m=new Mesh(root,Vector3(0,0,0));m->SetNameObj(p.name);m->meshSmooth=true;
             fillComponent(m,p,mats);
-            if(a.forge)linkedForge.signatures[m->serial]=forgeStamp(m);
+            if(a.forge)targets.push_back(m);
         }
     }
     for(auto& item:a.lights){auto* f=item.value;Light* l=Light::Create(root,f[0],f[1],f[2]);
@@ -283,6 +282,11 @@ static std::string append(const Command& c,const std::string& base){
     }
     std::string extra;
     if(a.forge||a.patch){
+        // MeshSpawned links newly created meshes to resources. ApplyToMesh
+        // increments skinGeomVersion even when vertex and material data are
+        // identical. Snapshot only the completed transaction, never the
+        // pre-link buffers or untouched siblings (including point lights).
+        for(Mesh* m:targets)linkedForge.signatures[m->serial]=forgeStamp(m);
         if(++forgeSerial==0)++forgeSerial;
         linkedForge.revision=forgeSerial;
         if(a.forge)for(auto* child:root->Childrens)if(child)linkedForge.children.push_back(child->serial);

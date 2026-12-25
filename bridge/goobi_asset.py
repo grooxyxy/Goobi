@@ -31,7 +31,8 @@ def rows(text):
         s=s.strip()
         if not s or s.startswith('#'):continue
         require(len(s)<256);key,rest=s.split(None,1)
-        if key in ('name','points','corners','faces','smooth','requires','rverts'):
+        if key in ('name','points','corners','faces','smooth','requires','rverts','activeuv'):
+            if key=='activeuv':require(rest.strip()=='0','Only UV map 0 supported')
             require(key not in metadata);metadata[key]=rest;continue
         require(key in allowed and key not in data,'Unsupported or duplicate block: '+key[:24]);n=int(rest.split()[0]);require(0<=n<=allowed[key])
         data[key]=[next(it).strip() for _ in range(n)];require(next(it).strip()=='END','Wrong block length')

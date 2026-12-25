@@ -1,6 +1,6 @@
-# Goobi 0.6.0 · hubungkan AI dari HP
+# Goobi 0.6.1 · hubungkan AI dari HP
 
-Jika Worker sudah mempunyai alat transfer aset versi 0.4.0, jangan deploy ulang untuk Forge. Perbarui APK ke **0.6.0** dan ikuti `forge/README.md` untuk klien AI. Pertahankan pemasangan yang sudah ada.
+Jika Worker sudah mempunyai alat transfer aset versi 0.4.0, jangan deploy ulang untuk Forge. Perbarui APK ke **0.6.1** dan ikuti `forge/README.md` untuk klien AI. Pertahankan pemasangan yang sudah ada.
 
 ## Referensi setup Worker versi 0.4.0
 

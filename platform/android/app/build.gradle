@@ -34,7 +34,7 @@ android {
         minSdkVersion forPlay ? 24 : 21
         targetSdkVersion 36
         versionCode buildCode
-        versionName '0.6.0'
+        versionName '0.6.1'
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters(*supportedAbis)

@@ -56,6 +56,25 @@ class ProjectTest(unittest.TestCase):
         p = preview("Dua", 1)
         self.assertTrue(Path(p).read_bytes().startswith(b"\x89PNG"))
 
+    def test_android_camera(self):
+        import math, re
+        from project import document
+
+        # Android passes the legacy rotY value as pitch, rotX as yaw.
+        def eye(preset):
+            scene = document("Test", [], {}, [[-1] * 3, [1] * 3], preset)
+            props = {k: float(v) for k, v in re.findall(
+                r"(pos[XYZ]|orbitDistance|rot[XY]): ([-0-9.]+)", scene["layout"]
+            )}
+            pitch, yaw = map(math.radians, (props["rotY"], props["rotX"]))
+            dist = props["orbitDistance"]
+            return (props["posX"] + dist * math.sin(yaw) * math.cos(pitch),
+                    props["posZ"] - dist * math.sin(pitch),
+                    props["posY"] + dist * math.cos(yaw) * math.cos(pitch))
+
+        self.assertLess(math.dist(eye("senja"), (4.45, 2.64, 6.52)), 0.02)
+        self.assertTrue(all(coord > 0 for coord in eye("")))
+
     def test_senja(self):
         a = build("Senja", [], preset="senja")
         d = revision_dir("Senja", 1)
@@ -67,6 +86,11 @@ class ProjectTest(unittest.TestCase):
         )
         with zipfile.ZipFile(d / "Senja.w3d") as z:
             self.assertIn("textures/Senja.png", z.namelist())
+            for path in z.namelist():
+                if path.endswith(".w3dm"):
+                    data = z.read(path)
+                    if b"\nUV " in data:
+                        self.assertIn(b"activeuv 0", data.split(b"\nV ", 1)[0])
             self.assertIsNone(z.testzip())
         self.assertTrue((d / "Senja.gba1").stat().st_size < 12582912)
 

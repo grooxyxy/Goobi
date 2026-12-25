@@ -18,7 +18,7 @@ SOURCES = {
 
 def install():
     if platform.system() != "Linux" or platform.machine() != "x86_64":
-        raise SystemExit("Use a Linux x86-64 host for Forge 0.6.0.")
+        raise SystemExit("Use a Linux x86-64 host for Goobi Forge.")
     BIN.mkdir(parents=True, mode=0o700, exist_ok=True)
     for name, (url, expected) in SOURCES.items():
         dst = BIN / name

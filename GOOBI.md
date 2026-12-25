@@ -1,6 +1,6 @@
-# Goobi 0.6.0 · Android native
+# Goobi 0.6.1 · Android native
 
-**Forge 0.6**: baca `bridge/forge/README.md`. Pasang APK 0.6.0 di atas 0.4.0. Tidak perlu mengubah Worker 0.4.0 untuk Forge. Engine Bob dan Sculta berjalan pada host AI, bukan di telepon. `GOOBI_TEST_FORGE=1` mengaktifkan pengujian stasiun dan pembaruan diferensial di emulator.
+**Forge 0.6**: baca `bridge/forge/README.md`. Pasang APK 0.6.1 sebagai pembaruan 0.4.0 atau 0.6.0 yang ditandatangani dengan kunci yang sama. Tidak perlu mengubah Worker 0.4.0 untuk Forge. Engine Bob dan Sculta berjalan pada host AI, bukan di telepon. `GOOBI_TEST_FORGE=1` mengaktifkan pengujian stasiun dan pembaruan diferensial di emulator.
 
 ### Basis 0.4.0
 

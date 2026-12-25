@@ -1,7 +1,7 @@
 """Real SDK → workerd on loopback → QA APK in a disposable Android emulator.
 Run via `node emulator.mjs`. Uses a fresh process with an unsaved default scene.
 """
-import asyncio, json, os, re, subprocess as sp, sys, time, threading
+import asyncio, json, os, re, subprocess as sp, sys, tempfile, time, threading
 from pathlib import Path
 import httpx2
 from mcp import ClientSession
@@ -10,7 +10,7 @@ from mcp.client.streamable_http import streamable_http_client
 serial=os.getenv('ANDROID_SERIAL','emulator-5580')
 assert re.fullmatch(r'emulator-\d+',serial)
 package='com.grooxyxy.goobi.studio.qa'
-artifacts=Path(os.environ['TMPDIR'])/'goobi-060/frames'
+artifacts=Path(os.environ.get('GOOBI_QA_ARTIFACTS') or Path(tempfile.gettempdir())/'goobi-qa/frames')
 artifacts.mkdir(exist_ok=True,parents=True)
 
 def adb(*args):

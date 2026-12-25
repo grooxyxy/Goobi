@@ -9,7 +9,7 @@ assert "package: name='" + package + "'" in info, info.splitlines()[0]
 assert "application-label:'Goobi'" in info and "launchable-activity: name='com.whisk3d.Whisk3DActivity'" in info
 assert "uses-permission: name='android.permission.INTERNET'" in info
 assert "uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'" in info
-assert "versionName='0.6.0'" in info
+assert "versionName='0.6.1'" in info
 xml=sp.check_output(['aapt','dump','xmltree',apk,'AndroidManifest.xml'],text=True)
 assert 'com.whisk3d.GoobiService' in xml and 'android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE' in xml
 with zipfile.ZipFile(apk) as z:
